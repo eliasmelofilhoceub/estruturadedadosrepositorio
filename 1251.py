@@ -1,13 +1,10 @@
 n = int(input())
 
 for caso in range(n):
-
     texto = input()
-
     frequencia = {}
 
     for caractere in texto:
-
         codigo = ord(caractere)
 
         if codigo not in frequencia:
@@ -22,7 +19,6 @@ for caso in range(n):
     )
 
     for codigo in caracteres:
-
         print(codigo, frequencia[codigo])
 
     if caso < n - 1:

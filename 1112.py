@@ -1,6 +1,5 @@
 while True:
     X, Y, preco = map(int, input().split())
-
     if X == 0 and Y == 0 and preco == 0:
         break
     Q = int(input())
@@ -9,28 +8,21 @@ while True:
     def atualizar(x, y, valor):
         x += 1
         y += 1
-
         while x <= X:
             yy = y
-
             while yy <= Y:
                 bit[x][yy] += valor
                 yy += yy & -yy
-
             x += x & -x
     def consultar(x, y):
         x += 1
         y += 1
-
         resultado = 0
-
         while x > 0:
             yy = y
-
             while yy > 0:
                 resultado += bit[x][yy]
                 yy -= yy & -yy
-
             x -= x & -x
 
         return resultado
@@ -43,7 +35,6 @@ while True:
         )
     for _ in range(Q):
         dados = input().split()
-
         if dados[0] == 'A':
             n = int(dados[1])
             x = int(dados[2])
@@ -57,6 +48,5 @@ while True:
             y2 = int(dados[4])
 
             quantidade = retangulo(x1, y1, x2, y2)
-
             print(quantidade * preco)
     print()

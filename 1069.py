@@ -1,9 +1,7 @@
 n = int(input())
-
 for _ in range(n):
 
     linha = input()
-
     pilha = []
     diamantes = 0
 
@@ -19,4 +17,3 @@ for _ in range(n):
                 diamantes += 1
 
     print(diamantes)
-    

@@ -2,9 +2,8 @@ from collections import deque
 import heapq
 
 while True:
-
     try:
-        n = int(input())
+        N = int(input())
     except EOFError:
         break
 
@@ -12,67 +11,55 @@ while True:
     fila = deque()
     prioridade = []
 
-    eh_pilha = True
-    eh_fila = True
-    eh_prioridade = True
+    epilha = True
+    efila = True
+    eprioridade = True
 
-    for _ in range(n):
-
+    for _ in range(N):
         operacao, valor = map(int, input().split())
 
         if operacao == 1:
-
-            # Inserção
             pilha.append(valor)
             fila.append(valor)
             heapq.heappush(prioridade, -valor)
-
         else:
-
-            # Verificar PILHA
             if not pilha:
-                eh_pilha = False
+                epilha = False
             else:
                 removido = pilha.pop()
 
                 if removido != valor:
-                    eh_pilha = False
+                    epilha = False
 
-            # Verificar FILA
             if not fila:
-                eh_fila = False
+                efila = False
             else:
                 removido = fila.popleft()
 
                 if removido != valor:
-                    eh_fila = False
+                    efila = False
 
-            # Verificar FILA DE PRIORIDADE
             if not prioridade:
-                eh_prioridade = False
+                eprioridade = False
             else:
                 removido = -heapq.heappop(prioridade)
 
                 if removido != valor:
-                    eh_prioridade = False
+                    eprioridade = False
 
     possibilidades = sum([
-        eh_pilha,
-        eh_fila,
-        eh_prioridade
+        epilha,
+        efila,
+        eprioridade
     ])
 
     if possibilidades == 0:
         print("impossible")
-
     elif possibilidades > 1:
         print("not sure")
-
-    elif eh_pilha:
+    elif epilha:
         print("stack")
-
-    elif eh_fila:
+    elif efila:
         print("queue")
-
     else:
         print("priority queue")

@@ -1,51 +1,44 @@
 from math import gcd
 
-n = int(input())
+N = int(input())
 
-for _ in range(n):
+for _ in range(N):
+    N1, _, D1, operador, N2, _, D2 = input().split()
 
-    n1, _, d1, operador, n2, _, d2 = input().split()
-
-    n1 = int(n1)
-    d1 = int(d1)
-    n2 = int(n2)
-    d2 = int(d2)
+    N1 = int(N1)
+    D1 = int(D1)
+    N2 = int(N2)
+    D2 = int(D2)
 
     if operador == "+":
-        numerador = n1 * d2 + n2 * d1
-        denominador = d1 * d2
-
+        numerador = N1 * D2 + N2 * D1
+        denominador = D1 * D2
     elif operador == "-":
-        numerador = n1 * d2 - n2 * d1
-        denominador = d1 * d2
-
+        numerador = N1 * D2 - N2 * D1
+        denominador = D1 * D2
     elif operador == "*":
-        numerador = n1 * n2
-        denominador = d1 * d2
+        numerador = N1 * N2
+        denominador = D1 * D2
+    else:
+        numerador = N1 * D2
+        denominador = D1 * N2
 
-    else:  # divisão
-        numerador = n1 * d2
-        denominador = d1 * n2
+    originalnumerador = numerador
+    originaldenominador = denominador
 
-    # Guarda o resultado original
-    original_numerador = numerador
-    original_denominador = denominador
-
-    # Simplificação
     divisor = gcd(
-        abs(numerador),
-        abs(denominador)
+        abs(numerador), 
+        abs(denominador) 
     )
 
     numerador //= divisor
     denominador //= divisor
 
-    # Mantém o sinal no numerador
     if denominador < 0:
         numerador *= -1
         denominador *= -1
 
     print(
-        f"{original_numerador}/{original_denominador} = "
+        f"{originalnumerador}/{originaldenominador} = "
         f"{numerador}/{denominador}"
     )

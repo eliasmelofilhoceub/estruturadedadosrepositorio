@@ -1,19 +1,13 @@
 while True:
-
     n = int(input())
-
     if n == 0:
         break
-
     camisetas = []
-
     for _ in range(n):
-
         nome = input()
         cor, tamanho = input().split()
 
         camisetas.append((cor, tamanho, nome))
-
     camisetas.sort(
         key=lambda x: (
             x[0],
@@ -21,9 +15,6 @@ while True:
             x[2]
         )
     )
-
     for cor, tamanho, nome in camisetas:
-
         print(cor, tamanho, nome)
-
     print()

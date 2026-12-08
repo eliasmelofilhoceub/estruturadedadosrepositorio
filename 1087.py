@@ -1,17 +1,14 @@
 while True:
-    x1, y1, x2, y2 = map(int, input().split())
+    X1, Y1, X2, Y2 = map(int, input().split())
 
-    if x1 == 0 and y1 == 0 and x2 == 0 and y2 == 0:
+    if X1 == 0 and Y1 == 0 and X2 == 0 and Y2 == 0:
         break
 
-    if x1 == x2 and y1 == y2:
+    if X1 == X2 and Y1 == Y2:
         print(0)
-
-    elif x1 == x2 or y1 == y2:
+    elif X1 == X2 or Y1 == Y2:
         print(1)
-
-    elif abs(x1 - x2) == abs(y1 - y2):
+    elif abs(X1 - X2) == abs(Y1 - Y2):
         print(1)
-
     else:
         print(2)

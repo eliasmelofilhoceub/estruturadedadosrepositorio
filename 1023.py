@@ -1,28 +1,26 @@
 caso = 1
 
 while True:
+    N = int(input())
 
-    n = int(input())
-
-    if n == 0:
+    if N == 0:
         break
 
     consumo = {}
 
-    total_pessoas = 0
-    total_consumo = 0
+    totalpessoas = 0
+    totalconsumo = 0
 
-    for _ in range(n):
-
+    for _ in range(N):
         pessoas, quantidade = map(int, input().split())
 
-        total_pessoas += pessoas
-        total_consumo += quantidade
+        totalpessoas += pessoas
+        totalconsumo += quantidade
 
-        consumo_por_pessoa = quantidade // pessoas
+        consumoporpessoa = quantidade // pessoas
 
-        consumo[consumo_por_pessoa] = consumo.get(
-            consumo_por_pessoa, 0
+        consumo[consumoporpessoa] = consumo.get(
+            consumoporpessoa, 0
         ) + pessoas
 
     valores = sorted(consumo.items())
@@ -31,16 +29,16 @@ while True:
 
     resultado = []
 
-    for consumo_medio, pessoas in valores:
+    for consumomedio, pessoas in valores:
         resultado.append(
-            f"{pessoas}-{consumo_medio}"
+            f"{pessoas}-{consumomedio}"
         )
 
     print(" ".join(resultado))
 
-    media = total_consumo / total_pessoas
+    media = totalconsumo / totalpessoas
 
-    print(f"Consumo medio: {media:.2f} m3.")
+    print(f"Consumo medio: {media:.2f} m3")
 
     print()
 
